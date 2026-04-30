@@ -1,0 +1,115 @@
+---
+title: "Estadísticas policiales de Costa Rica 2025"
+author: "Fabiola Villalobos"
+format: html 
+lang: es
+toc: true
+theme: solar
+---
+
+```{r}
+#| label: cargar-paquetes
+#| warning: false
+#| message: false
+#| echo: false
+
+library(tidyverse)
+library(knitr)
+```
+
+```{r}
+#| label: cargar-datos
+#| echo: false
+
+estadisticas <- read.csv("estadisticaspoliciales2025.csv")
+
+```
+
+
+# Introducción
+
+Este documento muestra estadísticas policiales de Costa Rica para el año 2025.
+
+# Exploración inicial de datos
+
+## Estructura de los datos
+
+```{r}
+#| label: mostar-estructura-datos
+#| code-fold: true
+estadisticas |> glimpse()
+```
+
+## Muestra de los datos
+
+```{r}
+#| label: mostar-datos
+#| code-fold: true
+estadisticas |>
+  slice_head(n = 5) |>
+  kable()
+```
+# Análisis
+
+## Conteo de los tipos de delito
+```{r} 
+#| label: Conteo de los tipos de delito
+#| code-fold: true
+# estadisticas |>
+#  group_by(Delito) |>
+#  summarize(n = n()) |>
+#  arrange(desc(n)) |>
+#  kable()
+
+estadisticas |>
+  count(Delito, SubDelito) |>
+  arrange(Delito, SubDelito) |>
+  kable()
+```
+
+## Cantidad de delitos por provincia
+
+```{r}
+#| label: Delitos por Provincia
+#| code-fold: true
+estadisticas |>
+  count(Provincia) |>
+  arrange(desc(n)) |>
+  kable()
+```
+
+## Cantidad de homicidios por provinicia
+```{r} 
+#| label: Homicidios por Provincia
+#| code-fold: true
+estadisticas |>
+  filter(Delito == "HOMICIDIO") |>
+  count(Provincia) |>
+  arrange(desc(n)) |>
+  kable()
+```
+
+## Cantidad de homicidios por Canton
+```{r}
+#| label: Homicidios por Canton
+#| code-fold: true
+estadisticas |>
+  filter(Delito == "HOMICIDIO") |>
+  count(Canton, Provincia) |>
+  arrange(desc(n)) |>
+  kable()
+```
+
+## Cantidad de homicidios por Distrito
+```{r}
+#| label: Homicidios por Distrito, Canton, Provinicia
+#| code-fold: true
+estadisticas |>
+  filter(Delito == "HOMICIDIO") |>
+  count(Distrito, Canton, Provincia) |>
+  arrange(desc(n)) |>
+  slice_head(n = 20) |>
+  kable()
+```
+
+
